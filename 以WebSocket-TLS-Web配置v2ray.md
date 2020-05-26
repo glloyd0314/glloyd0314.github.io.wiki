@@ -1,3 +1,5 @@
+以WebSocket+TLS+Web配置v2ray
+
 本指南基于Ubuntu 18.04 LTS建立。
 
 ## 前置工作
@@ -16,7 +18,7 @@
 bash <(curl -L -s https://install.direct/go.sh)
 ```
 
-2. 如果从github下载v2ray时卡顿严重，则建议手动安装v2ray
+ - 如果从github下载v2ray时卡顿严重，则建议手动安装v2ray
 
 首先下载v2ray官方安装脚本
 ```shell
@@ -28,13 +30,13 @@ wget -N --no-check-certificate https://install.direct/go.sh && chmod +x go.sh
 bash go.sh --local v2ray-linux-64.zip
 ```
 
-3. 记录安装完成时给出的v2ray端口号与UUID
+2. 记录安装完成时给出的v2ray端口号与UUID
 ```  
 PORT:42711  // 端口号
 UUID:6b745421-de55-48c9-9396-1f15d8c6dab2 // UUID
 ```
 
-4. 修改v2ray的配置，即修改/etc/v2ray/config.json
+3. 修改v2ray的配置，即修改/etc/v2ray/config.json
 
 首先将config.json清空
 ```shell
@@ -80,12 +82,12 @@ nano /etc/v2ray/config.json
 }
 ```
 
-5. 运行脚本安装bbrplus内核
+4. 运行脚本安装bbrplus内核
 ```shell
 bash <(curl -s -L https://raw.githubusercontent.com/chiakge/Linux-NetSpeed/master/tcp.sh)
 ```
 
-6. 安装完成重启服务器后再次运行脚本，启用bbrplus加速（这里同时重启了v2ray使得修改后的配置能够被加载）
+5. 安装完成重启服务器后再次运行脚本，启用bbrplus加速（这里同时重启了v2ray使得修改后的配置能够被加载）
 
 #### 配置Nginx
 1. 在Nginx里建立该二级域名`tls.glloyd.com`的php纯静态网站
