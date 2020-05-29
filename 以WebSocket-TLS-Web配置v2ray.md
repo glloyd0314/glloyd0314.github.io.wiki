@@ -146,7 +146,7 @@ nano /etc/v2ray/config.json
 "streamSettings": {
   "network": "ws",
   "wsSettings": {
-  "path": "/ws"
+  "path": "/ws",
   "headers": {
     "host": "tls.glloyd.com"
     }
